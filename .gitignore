@@ -1,0 +1,47 @@
+# ---- Dados do jogo: NUNCA commitar ----
+*.iso
+*.bin
+*.cue
+*.elf
+*.irx
+*.img
+*.zip
+*.7z
+*.rar
+SLUS_*
+SLES_*
+*.dsk
+*.DSK
+*.mib
+*.mih
+*.msb
+*.msh
+*.tex
+*.pss
+
+# ---- Codigo derivado do jogo (saida do recompilador) ----
+local/
+
+# ---- Assets extraidos ----
+extracted/
+assets/
+dump/
+
+# ---- Build e configuracao local ----
+build/
+out/
+cmake-build-*/
+config/local.toml
+*.local.*
+
+# ---- IDE / SO ----
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+Thumbs.db
+desktop.ini
+
+# Arquivos criados pelo runtime ao rodar
+imgui.ini
+run/
