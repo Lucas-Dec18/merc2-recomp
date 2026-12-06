@@ -19,6 +19,12 @@
       "link": "https://github.com/Lucas-Dec18"
     }
   ],
+  "links": [
+    {
+      "label": "Demo video (work in progress)",
+      "url": "https://www.youtube.com/watch?v=bkQZyqw3Tms"
+    }
+  ],
   "help": [
     "VU1 performance (the main bottleneck, about 2-4 fps in game today)",
     "GS rendering accuracy (fog passes, some textures)",

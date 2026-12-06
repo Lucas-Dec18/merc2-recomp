@@ -19,15 +19,15 @@ I'm working on a clean-room static recompilation of **Mercenaries 2: World in Fl
 **What's not there yet (being honest)**
 - Performance is the big problem: roughly 2–4 fps in-game today, VU1 is the bottleneck. Target is 60 fps (with the community 60 fps patch)
 - Haven't played actual gameplay yet; there are still visual bugs (fog/dotted lines, some textures)
-- No installer/release yet. Not on RecompLauncher yet, I'll submit it once it's actually playable
+- No installer/release yet. I've sent a listing request to RecompLauncher (it should show up as "Coming soon"); there is nothing for players to install yet
 
 **Rules of the project**
 - Bring your own disc image. The repo contains no ISO, ELF, IRX, assets or generated game code, and never will
 - GPL-3.0, built on PS2Recomp
 - No help with obtaining game images, please don't ask
 
-Video: [link]
-Repo: [link]
+Video: https://www.youtube.com/watch?v=bkQZyqw3Tms
+Repo: https://github.com/Lucas-Dec18/merc2-recomp
 Feedback and help with VU1 / GS performance very welcome.
 
 ---
@@ -47,15 +47,15 @@ Estou desenvolvendo uma recompilação estática clean-room de **Mercenaries 2: 
 **O que ainda falta (sendo sincero)**
 - Desempenho: hoje ~2–4 fps no jogo; o gargalo é o VU1. A meta é 60 fps (com o patch de 60 fps da comunidade)
 - Ainda não joguei gameplay de verdade; há bugs visuais (névoa/traços pontilhados, algumas texturas)
-- Ainda não há instalador nem release, e ainda não está no RecompLauncher; só envio quando estiver jogável
+- Ainda não há instalador nem release. Já enviei o pedido de listagem ao RecompLauncher (deve aparecer como "Em breve"); ainda não há nada para instalar
 
 **Regras do projeto**
 - Traga sua própria ISO. O repositório não contém ISO, ELF, IRX, assets nem código gerado do jogo, e nunca conterá
 - GPL-3.0, baseado no PS2Recomp
 - Não ajudo a obter imagens do jogo, por favor não peçam
 
-Vídeo: [link]
-Repositório: [link]
+Vídeo: https://www.youtube.com/watch?v=bkQZyqw3Tms
+Repositório: https://github.com/Lucas-Dec18/merc2-recomp
 Feedback e ajuda com desempenho de VU1 / GS são bem-vindos.
 
 ---

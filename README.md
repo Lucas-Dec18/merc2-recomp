@@ -8,9 +8,15 @@ nativamente no Windows, baseada no [PS2Recomp](https://github.com/ran-j/PS2Recom
 > - Funciona hoje: boot, carregamento a partir da sua ISO, abertura, tela de título, menu e cutscene inicial; teclado, mouse e controle.
 > - Desempenho: cerca de 2–4 fps no jogo (o VU1 é o gargalo; um recompilador AOT do VU1 está em andamento). A meta é 60 fps.
 > - Ainda não foi jogado gameplay de verdade; há bugs visuais (névoa, linhas pontilhadas, algumas texturas).
-> - Não está no RecompLauncher; só será enviado quando estiver jogável e instalável.
+> - O pedido de listagem no RecompLauncher já foi enviado, mas ainda não há build nem instalador para jogadores.
 >
 > Licença: GPL-3.0 (veja `LICENSE`), baseado no PS2Recomp. Não ajudamos a obter imagens do jogo.
+
+## Vídeo
+
+[![Mercenaries 2: World in Flames – recompilação estática para PC (WIP)](https://img.youtube.com/vi/bkQZyqw3Tms/hqdefault.jpg)](https://www.youtube.com/watch?v=bkQZyqw3Tms)
+
+Gravação do estado atual (lenta, 2–4 fps; o desempenho é o foco do trabalho).
 
 ## Bring Your Own ISO
 
