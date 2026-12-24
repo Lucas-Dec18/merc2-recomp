@@ -1,0 +1,11 @@
+# Enderecos do default.xex (Mercenaries 2 USA, SHA-1 a075e9e04f0beae62b49e74f80a01e89d71f62ac).
+# Funcoes que a analise do ReXGlue nao encontra sozinha, setjmp/longjmp, tabelas de salto etc.
+
+# CRT do XDK: _setjmp salva f14-f31, r13-r31, r1, lr, cr (buffer de 312+ bytes); longjmp restaura.
+setjmp_address = 0x828670B0
+longjmp_address = 0x82867380
+
+[functions]
+# Pedaco frio de sub_8223D180 (folha, sem quadro de pilha) colocado depois de sub_8223D2C8: vira funcao
+# propria e o "b 0x8223D340" vira chamada de cauda (o codegen so juntava o 1o bloco -> ramos nao resolvidos).
+0x8223D340 = { size = 0x118 }

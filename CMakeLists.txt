@@ -1,22 +1,32 @@
+# merc2 - ReXGlue Recompiled Project
+#
+# The SDK package provides rexglue_project and the rexglue_setup_* functions.
+
 cmake_minimum_required(VERSION 3.25)
-project(merc2_recomp LANGUAGES C CXX)
+project(merc2 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Clone local do PS2Recomp (nao faz parte deste repositorio).
-set(PS2RECOMP_DIR "" CACHE PATH "Caminho do clone ja compilado do PS2Recomp")
+if (REXSDK_DIR)
+  add_subdirectory("${REXSDK_DIR}" rexglue-sdk)
+else ()
+  find_package(rexglue 0.15.0 REQUIRED CONFIG)
+endif ()
+rexglue_project(merc2 OUTPUT_DIR generated/default)
 
-# Codigo gerado pelo recompilador a partir do ELF do jogo.
-# Fica em local/ (ignorado pelo git) e so e compilado se existir.
-set(MERC2_GENERATED_DIR "${CMAKE_SOURCE_DIR}/local/generated" CACHE PATH "C++ gerado (derivado do jogo, nao commitar)")
+# Host sources. src/main.cpp stays on the executable.
+set(MERC2X_HOST_SOURCES src/merc2_hooks.cpp src/merc2_mouse.cpp src/merc2_camera.cpp)
 
-add_subdirectory(src)
+# OBJECT and never STATIC, an archive drops the REX_EXPORT symbols.
+add_library(merc2_common OBJECT ${MERC2X_HOST_SOURCES})
+rexglue_setup_host_library(merc2_common)
 
-if(EXISTS "${MERC2_GENERATED_DIR}/CMakeLists.txt")
-    message(STATUS "Codigo gerado encontrado em ${MERC2_GENERATED_DIR}")
-    add_subdirectory("${MERC2_GENERATED_DIR}" generated)
-else()
-    message(STATUS "Sem codigo gerado em ${MERC2_GENERATED_DIR}. Rode a Etapa 2 (extracao + recompilacao) antes.")
-endif()
+if (WIN32)
+  add_executable(merc2 WIN32 src/main.cpp)
+else ()
+  add_executable(merc2 src/main.cpp)
+endif ()
+
+rexglue_setup_target(merc2)
+target_link_libraries(merc2 PRIVATE merc2_common dbghelp)

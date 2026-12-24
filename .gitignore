@@ -1,47 +1,34 @@
 # ---- Dados do jogo: NUNCA commitar ----
 *.iso
-*.bin
-*.cue
-*.elf
-*.irx
-*.img
+*.xex
+*.viv
 *.zip
 *.7z
 *.rar
-SLUS_*
-SLES_*
-*.dsk
-*.DSK
-*.mib
-*.mih
-*.msb
-*.msh
-*.tex
-*.pss
+*.stfs
+assets/
 
-# ---- Codigo derivado do jogo (saida do recompilador) ----
+# ---- Codigo derivado do jogo (saida do ReXGlue codegen) ----
+generated/
 local/
 
-# ---- Assets extraidos ----
-extracted/
-assets/
-dump/
-
 # ---- Build e configuracao local ----
-build/
 out/
-cmake-build-*/
+build/
 config/local.toml
 *.local.*
+CMakeUserPresets.json
 
 # ---- IDE / SO ----
 .vs/
 .vscode/
 .idea/
-CMakeUserPresets.json
 Thumbs.db
 desktop.ini
+*.exe
+*.obj
+*.pdb
 
-# Arquivos criados pelo runtime ao rodar
-imgui.ini
+# ---- Criados ao rodar ----
 run/
+imgui.ini

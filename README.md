@@ -1,58 +1,62 @@
-# merc2-recomp
+# merc2-recomp (Xbox 360)
 
-Recompilação estática clean-room de *Mercenaries 2: World in Flames* (PS2, NTSC-U) para rodar
-nativamente no Windows, baseada no [PS2Recomp](https://github.com/ran-j/PS2Recomp).
+Recompilação estática de *Mercenaries 2: World in Flames* (**Xbox 360**, USA) para rodar nativamente no
+Windows, baseada no ReXGlue SDK.
 
-> **Estado: trabalho em andamento, AINDA NÃO JOGÁVEL.** Não há instalador nem release.
+*Static recompilation of Mercenaries 2: World in Flames (Xbox 360) for Windows, built on the ReXGlue SDK.
+Work in progress, no release yet. Bring your own disc image.*
+
+> **Estado: trabalho em andamento.** Não há instalador nem release.
 >
-> - Funciona hoje: boot, carregamento a partir da sua ISO, abertura, tela de título, menu e cutscene inicial; teclado, mouse e controle.
-> - Desempenho: cerca de 2–4 fps no jogo (o VU1 é o gargalo; um recompilador AOT do VU1 está em andamento). A meta é 60 fps.
-> - Ainda não foi jogado gameplay de verdade; há bugs visuais (névoa, linhas pontilhadas, algumas texturas).
-> - O pedido de listagem no RecompLauncher já foi enviado, mas ainda não há build nem instalador para jogadores.
->
-> Licença: GPL-3.0 (veja `LICENSE`), baseado no PS2Recomp. Não ajudamos a obter imagens do jogo.
+> - Funciona: boot, vídeos de abertura, tela de título e gameplay no trecho do barco, a 60 FPS.
+> - Água correta com o backend Vulkan (padrão). No D3D12 ela ainda sai errada.
+> - Mira direta pelo mouse, medida a pé e no barco. Torreta e tanque ainda não foram testados.
+> - Só o começo do jogo foi testado.
 
-## Vídeo
+## O projeto mudou de plataforma
 
-[![Mercenaries 2: World in Flames – recompilação estática para PC (WIP)](https://img.youtube.com/vi/bkQZyqw3Tms/hqdefault.jpg)](https://www.youtube.com/watch?v=bkQZyqw3Tms)
+Este repositório começou como um recomp da versão de PlayStation 2. O trabalho passou para a versão de
+Xbox 360. O código de PS2 continua no branch [`ps2`](https://github.com/Lucas-Dec18/merc2-recomp/tree/ps2),
+sem manutenção.
 
-Gravação do estado atual (lenta, 2–4 fps; o desempenho é o foco do trabalho).
+## Traga sua própria ISO
 
-## Bring Your Own ISO
+O repositório **não** contém e **não aceita** nada derivado do jogo: ISO, XEX, assets ou o C++ gerado a
+partir do executável. Cada pessoa usa o próprio disco. Não ajudamos a obter imagens do jogo.
 
-Este repositório contém **apenas código original** (shims de host, configuração, scripts).
-Ele **não** contém e **não aceita** nada derivado do jogo:
+## Compilar
 
-- ISO, ELF (`SLUS_216.50`), IRX, texturas, áudio, vídeo ou qualquer asset extraído;
-- o C++ gerado pelo recompilador a partir do ELF (também é derivado do jogo).
+Requisitos: Windows, Visual Studio 2022 Build Tools, LLVM (clang), CMake, Ninja, Python 3 e o ReXGlue SDK
+0.15.0.
 
-Você precisa fornecer o seu próprio dump legal. O caminho dele é configuração local e nunca vai
-para o git.
-
-## Layout
-
-| Pasta | Conteúdo | Versionado |
-|---|---|---|
-| `src/` | Código original do projeto | sim |
-| `config/` | `local.example.toml` (modelo) | sim |
-| `config/local.toml` | Seus caminhos locais | **não** |
-| `local/` | ELF, IOP e C++ gerado | **não** |
-| `build/` | Saída do CMake | **não** |
-
-## Uso
-
-1. Compile o PS2Recomp (fora deste repositório) e anote o caminho.
-2. `copy config\local.example.toml config\local.toml` e preencha `iso` e `ps2recomp`.
-3. Configure:
+1. Aplique no código do SDK o patch `tools/sdk-patches/ringbuffer-reinit.patch` (evita uma trava em tela
+   preta no boot) e compile o SDK. O `scripts/build_sdk.ps1` espera o clone em `local/refs/rexglue-sdk`.
+2. Copie `config/local.example.toml` para `config/local.toml` e preencha `iso` e `sdk`.
+3. Rode:
 
 ```powershell
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2RECOMP_DIR=C:/CAMINHO/PARA/PS2Recomp
-cmake --build build
+.\scripts\setup.ps1
 ```
 
-As etapas de extração e recompilação (que escrevem em `local/`) vêm a seguir.
+```powershell
+.\scripts\build.ps1
+```
 
-## Regras para contribuir
+```powershell
+.\scripts\rodar.ps1
+```
 
-Antes de cada commit, confira `git status`: nada de `.iso`, `.elf`, `.irx`, `SLUS_*`, assets ou
-`local/`. O `.gitignore` bloqueia esses casos, mas a conferência é sua.
+## Controles
+
+| Tecla | Ação |
+|---|---|
+| F1 | captura ou solta o mouse |
+| F5 / F6 | sensibilidade horizontal - / + |
+| F7 / F8 | sensibilidade vertical - / + |
+| F11 | janela ou tela cheia |
+| WASD, setas, Espaço, Enter, Q/E | controle pelo teclado |
+
+## Licença
+
+GPL-3.0 (veja `LICENSE`). O patch em `tools/sdk-patches/` altera código do ReXGlue SDK e segue a licença
+dele (BSD de 3 cláusulas, `tools/sdk-patches/LICENSE.rexglue`), que inclui o aviso do projeto Xenia.

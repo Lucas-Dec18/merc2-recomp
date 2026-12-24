@@ -2,33 +2,26 @@
   "$schema": "https://recomp.fyi/schema/v1.json",
   "game": "Mercenaries 2: World in Flames",
   "wikidata": "Q1300159",
-  "system": "PS2",
+  "system": "Xbox 360",
   "type": "recomp",
   "original": {
     "region": "USA",
-    "serial": "SLUS-21650"
+    "serial": "45410828"
   },
   "project": "merc2-recomp",
   "status": "in-progress",
   "targets": ["Windows"],
-  "toolchain": "PS2Recomp",
-  "approach": "Clean-room static recompilation of the R5900 code to C++ with a PS2Recomp-based runtime, an IOP and SPU2 layer, a software GS and an ahead-of-time VU1 microcode translator. Bring your own disc image: the repository holds no game data and no generated game code.",
+  "toolchain": "ReXGlue",
+  "approach": "Static recompilation of the Xbox 360 PowerPC executable to C++ with the ReXGlue SDK, plus host hooks for mouse aim. Bring your own disc image: the repository holds no game data and no generated game code.",
   "maintainers": [
     {
       "name": "LucasDec",
       "link": "https://github.com/Lucas-Dec18"
     }
   ],
-  "links": [
-    {
-      "label": "Demo video (work in progress)",
-      "url": "https://www.youtube.com/watch?v=bkQZyqw3Tms"
-    }
-  ],
   "help": [
-    "VU1 performance (the main bottleneck, about 2-4 fps in game today)",
-    "GS rendering accuracy (fog passes, some textures)",
-    "An installer that prepares the build on the player's machine"
+    "Water rendering on the D3D12 backend",
+    "Testing beyond the opening boat section, including turrets and tanks"
   ],
-  "notes": "Work in progress, not playable yet. Boots from the player's own disc image and runs the EA intro, title screen, main menu, character select and the opening cutscene, with keyboard, mouse and gamepad input. The target is 60 fps."
+  "notes": "Work in progress, no release yet. Boots and reaches gameplay in the opening boat section at 60 FPS; water renders correctly on the Vulkan backend. The project moved from the PS2 version, kept on the ps2 branch."
 }

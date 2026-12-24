@@ -1,0 +1,13 @@
+# Manifesto do ReXGlue para Mercenaries 2: World in Flames (Xbox 360, USA).
+# O jogo NAO esta no repositorio: scripts/setup.ps1 liga a SUA ISO em local/merc2.iso (BYO ISO).
+
+[project]
+name = "merc2"
+sdk_version = "0.15.0"
+game_root = "local/merc2.iso"
+hook_sources = ["src"]
+
+[entrypoint]
+file_path = "default.xex"
+out_directory_path = "generated/default"
+includes = ["config/functions.toml"]

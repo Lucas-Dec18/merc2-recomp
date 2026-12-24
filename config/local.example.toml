@@ -1,12 +1,8 @@
-# Copie este arquivo para config/local.toml (ignorado pelo git) e ajuste.
-# Estes caminhos sao locais e NUNCA devem ir para o repositorio.
+# Copie para config/local.toml (ignorado pelo git) e ajuste. Nunca commitar caminhos locais.
 
 [paths]
-# Seu dump legal do jogo (Bring Your Own ISO)
-iso = "C:/CAMINHO/PARA/SUA/ISO.iso"
+# Sua ISO do jogo (Bring Your Own ISO): "Mercenaries 2 - World in Flames (USA) (En,Fr)".
+iso = "C:/CAMINHO/PARA/Mercenaries 2 - World in Flames (USA) (En,Fr).iso"
 
-# Clone local do PS2Recomp (https://github.com/ran-j/PS2Recomp), ja compilado
-ps2recomp = "C:/CAMINHO/PARA/PS2Recomp"
-
-# Pasta de trabalho derivada do jogo (ELF, IOP, C++ gerado). Fica em local/, ignorada pelo git.
-workdir = "local"
+# Instalacao do ReXGlue SDK (pasta com bin/rexglue.exe e cmake/)
+sdk = "C:/CAMINHO/PARA/rexglue-sdk/out/install/win-amd64"
