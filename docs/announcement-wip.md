@@ -26,7 +26,6 @@ I'm working on a clean-room static recompilation of **Mercenaries 2: World in Fl
 - GPL-3.0, built on PS2Recomp
 - No help with obtaining game images, please don't ask
 
-Video: https://www.youtube.com/watch?v=bkQZyqw3Tms
 Repo: https://github.com/Lucas-Dec18/merc2-recomp
 Feedback and help with VU1 / GS performance very welcome.
 
@@ -54,7 +53,6 @@ Estou desenvolvendo uma recompilação estática clean-room de **Mercenaries 2: 
 - GPL-3.0, baseado no PS2Recomp
 - Não ajudo a obter imagens do jogo, por favor não peçam
 
-Vídeo: https://www.youtube.com/watch?v=bkQZyqw3Tms
 Repositório: https://github.com/Lucas-Dec18/merc2-recomp
 Feedback e ajuda com desempenho de VU1 / GS são bem-vindos.
 
